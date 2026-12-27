@@ -79,6 +79,21 @@ certifying.
   tolerance `1e-9`; certificates verify to the same tolerance.
   This is numerical certification, not interval-arithmetic proof.
 
+## Not this? Look next
+
+- Need graph spectral gap / Cheeger certificate? Use [spectral-gap-cert](https://github.com/SuperInstance/spectral-gap-cert) (exact conductance n≤24) or [certified-spectral-gap](https://github.com/SuperInstance/certified-spectral-gap) (residual λ₂ enclosure). This crate certifies Markov-chain mixing time (Doeblin/Dobrushin/exact TV) or honestly refuses (`CannotCertify` is a first-class answer).
+- Sparse simulation at scale? Dense matrices, P^m feasible sizes only. Bounds are sufficient not necessary: weak constants ≠ slow mixing. f64 with 1e-9 tolerance — numerical certification, not interval proof.
+
+## Goes with
+
+Recipe: transition matrix → `Chain` → `certify` → `MixingCertificate` anyone re-checks with `verify(chain, cert)`; spectral route via [spectral-gap-cert](https://github.com/SuperInstance/spectral-gap-cert) λ₂ enclosure complements Doeblin/Dobrushin. Diffusion mixing priced in [conservation-core](https://github.com/SuperInstance/conservation-core) is the same question for graph walks.
+
+## Help improve / expand
+
+- Sparse chain support preserving verify-by-recomputation: state state-space ceiling measured, not claimed.
+- Interval-arithmetic constants: tolerance must shrink or be stated; certificates verify to stated tolerance.
+- A certificate `verify` accepts but whose TV curve exceeds the bound falsifies it — submit the chain.
+
 ## Where this fits
 
 The dynamics member of the certificate-and-honesty family:
