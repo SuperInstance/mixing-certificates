@@ -1,0 +1,17 @@
+[package]
+name = "mixing-certificates"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/SuperInstance/mixing-certificates"
+description = "Mixing certificates for Markov chains: Doeblin minorization, Dobrushin contraction and hitting-time bounds that certify or honestly refuse"
+homepage = "https://crates.io/crates/mixing-certificates"
+documentation = "https://docs.rs/mixing-certificates"
+readme = "README.md"
+keywords = ["markov-chain", "mixing", "doeblin", "certificate", "probability"]
+categories = ["mathematics", "science", "algorithms"]
+
+[dependencies]
+
+[profile.release]
+overflow-checks = true
